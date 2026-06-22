@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package customer;
+
+message Customer {
+    int32 id = 1;
+    string cus_code = 2;
+    string cus_name = 3;
+    string line_code = 4;
+    string address = 5;
+  int64 total_value = 6;
+  int64 actual_value = 7;
+  int64 paid = 8;
+  int64 debt = 9;
+  int64 revenue = 10;
+  int64 profit = 11;
+}
+
+message GetCustomer {
+    int32 id = 1;
+    string cus_code = 2;
+    string cus_name = 3;
+    string line_code = 4;
+    string address = 5;
+  int64 total_value = 6;
+  int64 actual_value = 7;
+  int64 paid = 8;
+  int64 debt = 9;
+  int64 revenue = 10;
+  int64 profit = 11;
+  int64 total = 12;
+}
+
+message CustomerList {
+  repeated GetCustomer customers = 1;
+}
+
+message PostCustomer {
+    int32 id = 1;
+    string cus_code = 2;
+    string cus_name = 3;
+    string line_code = 4;
+    string address = 5;
+}
+
+
+message SearchCustomerName {
+  string cus_code = 1;
+  string cus_name = 2;
+  string line_code = 3;
+  int64 debt = 4;
+}
+
+message SearchCustomerNameResponse {
+  repeated SearchCustomerName customer_names = 1;
+}

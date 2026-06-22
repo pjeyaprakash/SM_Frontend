@@ -2,23 +2,43 @@
 
     const {login} = $props()
 
+    // svelte-ignore non_reactive_update
+    let email = "" ,
+        password = ""
+
+        
+    let showEmailWarn = $state(false),
+        showPassWarn = $state(false)
+
+
+
+    const handleLogin = () => {
+        showEmailWarn = true
+        if (!email || !password ) {
+            console.log("ssslimit")
+        }
+    }
+
 
 </script>
 
 
 
-<form >
+<form onsubmit={handleLogin}>
     <label for="email-input">Email <br>
-    <input id="email-input" type="text">
+    <input id="email-input" bind:value={email} type="email">
     </label>
+    {#if showEmailWarn}
+        <div>d</div>
+    {/if}
     <br>
 
     <label for="pass-input">Password <br>
-    <input id="pass-input" type="password">
+    <input id="pass-input" bind:value={password} type="password">
     </label>
     <br>
     
-    <button onclick={login}>Login</button>
+    <button >Login</button>
 </form>
 
 
